@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudCart — Smart Shopping Starts Here</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#f4f6fb;color:#17233b}
+  header{background:#131921;color:#fff;display:flex;align-items:center;gap:28px;padding:14px 28px;flex-wrap:wrap}
+  .logo{font-size:24px;font-weight:800}.logo span{color:#febd69}
+  nav a{color:#fff;text-decoration:none;margin-right:18px;font-size:15px}
+  .cart{margin-left:auto;background:#febd69;color:#131921;font-weight:700;padding:8px 16px;border-radius:20px}
+  .hero{background:linear-gradient(120deg,#232f3e,#146eb4);color:#fff;text-align:center;padding:54px 20px}
+  .hero h1{margin:0 0 10px;font-size:38px}.hero p{margin:0;opacity:.92}
+  .grid{max-width:1100px;margin:34px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .card{background:#fff;border-radius:12px;padding:24px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .icon{font-size:54px}.card h3{margin:12px 0 6px}.price{font-size:20px;font-weight:800;color:#b12704;margin:8px 0 16px}
+  button{background:#ffd814;border:0;border-radius:20px;padding:10px 22px;font-weight:700;cursor:pointer}
+  button:hover{background:#f7ca00}
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#067d62;color:#fff;
+    padding:12px 22px;border-radius:24px;opacity:0;transition:opacity .3s;pointer-events:none}
+  footer{text-align:center;color:#667;padding:26px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Cloud<span>Cart</span></div>
+  <nav><a href="#">Home</a><a href="#products">Products</a><a href="#products">Deals</a></nav>
+  <div class="cart">Cart (<span id="count">0</span>) · ₹<span id="total">0</span></div>
+</header>
+<section class="hero">
+  <h1>Smart Shopping Starts Here!</h1>
+  <p>Discover your next favourite gadget at CloudCart.</p>
+</section>
+<main class="grid" id="products"></main>
+<div id="toast"></div>
+<footer>CloudCart · Deployed with Jenkins CI/CD · Docker · AWS EC2</footer>
+<script>
+  var products = [
+    {icon:"💻", name:"Laptop", price:49999},
+    {icon:"🎧", name:"Headphones", price:2499},
+    {icon:"⌚", name:"Smartwatch", price:3999},
+    {icon:"📱", name:"Smartphone", price:19999}
+  ];
+  var count = 0, total = 0;
+  var grid = document.getElementById("products");
+  products.forEach(function(p){
+    var card = document.createElement("div"); card.className = "card";
+    card.innerHTML = '<div class="icon">'+p.icon+'</div><h3>'+p.name+'</h3>'+
+      '<div class="price">₹'+p.price.toLocaleString("en-IN")+'</div>';
+    var btn = document.createElement("button"); btn.textContent = "Add to Cart";
+    btn.onclick = function(){
+      count++; total += p.price;
+      document.getElementById("count").textContent = count;
+      document.getElementById("total").textContent = total.toLocaleString("en-IN");
+      var t = document.getElementById("toast");
+      t.textContent = p.name + " added to cart ✓"; t.style.opacity = 1;
+      setTimeout(function(){ t.style.opacity = 0; }, 1600);
+    };
+    card.appendChild(btn); grid.appendChild(card);
+  });
+</script>
+</body>
+</html>
